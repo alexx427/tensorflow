@@ -17,9 +17,9 @@ limitations under the License.
 #define XLA_STREAM_EXECUTOR_TPU_TPU_API_DLSYM_SET_FN_H_
 
 #define TFTPU_SET_FN(Struct, FnName)                                       \
-  Struct->FnName##Fn =                                                     \
+  (Struct)->FnName##Fn =                                                   \
       reinterpret_cast<decltype(FnName)*>(dlsym(library_handle, #FnName)); \
-  if (!(Struct->FnName##Fn)) {                                             \
+  if (!((Struct)->FnName##Fn)) {                                           \
     LOG(FATAL) << #FnName " not available in this library.";               \
     return absl::UnimplementedError(#FnName                                \
                                     " not available in this library.");    \

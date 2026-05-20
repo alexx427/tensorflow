@@ -16,19 +16,30 @@ limitations under the License.
 #ifndef XLA_STREAM_EXECUTOR_TPU_TPU_API_H_
 #define XLA_STREAM_EXECUTOR_TPU_TPU_API_H_
 
+#include "absl/base/call_once.h"
+#include "absl/status/status.h"
 #include "xla/stream_executor/tpu/libtftpu.h"
-#include "xla/stream_executor/tpu/tpu_executor_api.h"
 #include "xla/stream_executor/tpu/tpu_ops_c_api.h"
 #include "xla/stream_executor/tpu/tpu_profiler_c_api.h"
 
 namespace stream_executor {
 namespace tpu {
 
-TfTpu_BaseFn* InitializeApiFn();
+extern absl::once_flag g_tpu_executor_init_once;
+extern absl::once_flag g_tpu_profiler_init_once;
+extern absl::once_flag g_tpu_ops_struct_fns_once;
+
+absl::Status& GetTpuOpsStructFnsInitStatus();
+absl::Status& GetTpuExecutorInitStatus();
+
+const TfTpu_BaseFn* BaseApiFn();
+void SetBaseApiFn(const TfTpu_BaseFn* fn);
 
 const TfTpu_OpsApiFn* OpsApiFn();
+void SetOpsApiFn(const TfTpu_OpsApiFn* fn);
 
 const TfTpu_ProfilerApiFn* ProfilerApiFn();
+void SetProfilerApiFn(const TfTpu_ProfilerApiFn* fn);
 
 }  // namespace tpu
 }  // namespace stream_executor

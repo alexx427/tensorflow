@@ -34,6 +34,8 @@ limitations under the License.
 #include "xla/shape.h"
 #include "xla/stream_executor/tpu/c_api_conversions.h"
 #include "xla/stream_executor/tpu/tpu_api.h"
+#include "xla/stream_executor/tpu/tpu_executor_api.h"
+#include "xla/stream_executor/tpu/tpu_executor_c_api.h"
 
 namespace mlir {
 
@@ -45,10 +47,10 @@ static FailureOr<std::vector<int64_t>> GetTPUInfeedLayoutFromAPI(
   xla::Shape old_shape = xla::TypeToShape(t);
   XLA_Shape old_shape_c = {};
   XLA_Shape new_shape_c = {};
-  TfTpu_ExecutorApiFn *executor = stream_executor::tpu::ExecutorApiFn();
-  if (!stream_executor::tpu::IsInitialized(executor)) {
+  if (!stream_executor::tpu::IsInitialized()) {
     return failure();
   }
+  const TfTpu_ExecutorApiFn* executor = stream_executor::tpu::ExecutorApiFn();
   ApiConverter::ToC(old_shape, &old_shape_c);
   executor->TpuTransferManager_GetInfeedLayoutFn(&old_shape_c, &new_shape_c);
   xla::Shape new_shape = ApiConverter::FromC(&new_shape_c);
@@ -60,12 +62,12 @@ static FailureOr<std::vector<int64_t>> GetTPUInfeedLayoutFromAPI(
 }
 
 FailureOr<Attribute> GetTPUInfeedLayout(const ArrayRef<Type> types,
-                                        OpBuilder &rewriter) {
+                                        OpBuilder& rewriter) {
   auto i64_type = rewriter.getIntegerType(64);
   if (types.size() > 1) {
     llvm::SmallVector<mlir::Attribute> v;
     v.reserve(types.size());
-    for (const mlir::Type &t : types) {
+    for (const mlir::Type& t : types) {
       if (mlir::isa<mhlo::TokenType>(t)) continue;
       auto layout = GetTPUInfeedLayout({t}, rewriter);
       if (failed(layout)) return failure();
@@ -75,10 +77,10 @@ FailureOr<Attribute> GetTPUInfeedLayout(const ArrayRef<Type> types,
     return rewriter.getArrayAttr(shape);
   } else if (mlir::isa<TupleType>(types[0])) {
     auto tuple_type = mlir::dyn_cast<TupleType>(types[0]);
-    const auto &types = tuple_type.getTypes();
+    const auto& types = tuple_type.getTypes();
     llvm::SmallVector<mlir::Attribute> v;
     v.reserve(types.size());
-    for (const mlir::Type &t : types) {
+    for (const mlir::Type& t : types) {
       if (mlir::isa<mhlo::TokenType>(t)) continue;
       auto layout = GetTPUInfeedLayout({t}, rewriter);
       if (failed(layout)) return failure();
