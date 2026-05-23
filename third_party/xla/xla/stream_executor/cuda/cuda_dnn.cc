@@ -46,9 +46,9 @@ limitations under the License.
 #include "absl/types/span.h"
 #include "third_party/cudnn_frontend/include/cudnn_frontend/graph_properties.h"
 #include "Eigen/Core"
-#include "third_party/gpus/cuda/include/cuda.h"
-#include "third_party/gpus/cuda/include/cuda_runtime_api.h"
-#include "third_party/gpus/cuda/include/driver_types.h"
+#include "cuda.h"
+#include "cuda_runtime_api.h"
+#include "driver_types.h"
 #include "xla/stream_executor/activate_context.h"
 #include "xla/stream_executor/cuda/cuda_diagnostics.h"
 #include "xla/stream_executor/cuda/cuda_platform_id.h"
@@ -74,7 +74,7 @@ limitations under the License.
 #include "tsl/platform/tensor_float_32_utils.h"
 
 // clang-format off
-#include "third_party/gpus/cuda/include/library_types.h"
+#include "library_types.h"
 #include "third_party/gpus/cudnn/cudnn_version.h"
 
 #if CUDNN_VERSION >= 90000

@@ -57,7 +57,7 @@ limitations under the License.
 #include "tensorflow/tools/graph_transforms/transform_utils.h"
 
 #if GOOGLE_CUDA && GOOGLE_TENSORRT
-#include "third_party/gpus/cuda/include/cuda_runtime_api.h"
+#include "cuda_runtime_api.h"
 #include "third_party/tensorrt/NvInfer.h"
 namespace tensorflow {
 namespace tensorrt {

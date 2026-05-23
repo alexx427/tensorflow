@@ -922,3 +922,5 @@ build:rbe_cross_compile_macos_x86 --jobs=100
 test:rbe_cross_compile_macos_x86 --jobs=100
 # END MACOS CROSS-COMPILE CONFIGS
 # END CROSS-COMPILE CONFIGS
+build --repo_env=HERMETIC_CUDA_VERSION=12.8.0
+build --repo_env=HERMETIC_CUDNN_VERSION=9.7.0

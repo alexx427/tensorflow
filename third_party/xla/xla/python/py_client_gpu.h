@@ -19,7 +19,7 @@ limitations under the License.
 #if TENSORFLOW_USE_ROCM
 #include "rocm/include/hip/hip_runtime.h"
 #else
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #endif
 #include "xla/service/custom_call_status.h"
 

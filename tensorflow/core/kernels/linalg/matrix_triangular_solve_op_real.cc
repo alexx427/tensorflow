@@ -16,7 +16,7 @@ limitations under the License.
 #include "tensorflow/core/kernels/linalg/matrix_triangular_solve_op_impl.h"
 
 #if GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #endif  // GOOGLE_CUDA
 
 namespace tensorflow {

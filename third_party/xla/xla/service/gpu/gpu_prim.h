@@ -31,7 +31,7 @@ limitations under the license, the license you must see.
 #include "cub/iterator/transform_input_iterator.cuh"
 #include "cub/thread/thread_operators.cuh"
 #include "cub/warp/warp_reduce.cuh"
-#include "third_party/gpus/cuda/include/cusparse.h"
+#include "cusparse.h"
 
 namespace gpuprim = ::cub;
 

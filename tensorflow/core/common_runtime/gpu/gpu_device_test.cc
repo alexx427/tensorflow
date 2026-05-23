@@ -40,7 +40,7 @@ limitations under the License.
 
 #if GOOGLE_CUDA
 // Needed for CUDA_VERSION preprocessor directive
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #endif
 
 namespace tensorflow {

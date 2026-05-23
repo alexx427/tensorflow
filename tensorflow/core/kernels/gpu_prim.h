@@ -31,7 +31,7 @@ limitations under the license, the license you must see.
 #include "cub/iterator/transform_input_iterator.cuh"
 #include "cub/thread/thread_operators.cuh"
 #include "cub/warp/warp_reduce.cuh"
-#include "third_party/gpus/cuda/include/cusparse.h"
+#include "cusparse.h"
 
 namespace gpuprim = ::cub;
 
@@ -46,8 +46,8 @@ __device__ __forceinline__ void ThreadStoreVolatilePtr<Eigen::half>(
 
 template <>
 __device__ __forceinline__ Eigen::half ThreadLoadVolatilePointer<Eigen::half>(
-    Eigen::half *ptr, Int2Type<true> /*is_primitive*/) {
-  uint16_t result = *reinterpret_cast<volatile uint16_t *>(ptr);
+    const Eigen::half *ptr, Int2Type<true> /*is_primitive*/) {
+  uint16_t result = *reinterpret_cast<const volatile uint16_t *>(ptr);
   return Eigen::numext::bit_cast<Eigen::half>(result);
 }
 
@@ -61,9 +61,9 @@ __device__ __forceinline__ void ThreadStoreVolatilePtr<Eigen::bfloat16>(
 
 template <>
 __device__ __forceinline__ Eigen::bfloat16
-ThreadLoadVolatilePointer<Eigen::bfloat16>(Eigen::bfloat16 *ptr,
+ThreadLoadVolatilePointer<Eigen::bfloat16>(const Eigen::bfloat16 *ptr,
                                            Int2Type<true> /*is_primitive*/) {
-  uint16_t result = *reinterpret_cast<volatile uint16_t *>(ptr);
+  uint16_t result = *reinterpret_cast<const volatile uint16_t *>(ptr);
   return Eigen::numext::bit_cast<Eigen::bfloat16>(result);
 }
 

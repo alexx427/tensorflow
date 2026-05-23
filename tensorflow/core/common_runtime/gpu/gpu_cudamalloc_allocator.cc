@@ -16,7 +16,7 @@ limitations under the License.
 #include "tensorflow/core/common_runtime/gpu/gpu_cudamalloc_allocator.h"
 
 #ifdef GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #endif  // GOOGLE_CUDA
 
 #include "xla/stream_executor/gpu/gpu_init.h"

@@ -26,7 +26,7 @@ limitations under the License.
 #include "tsl/platform/thread_annotations.h"
 
 #if GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #endif
 #if TENSORFLOW_USE_ROCM
 #include "rocm/include/hip/hip_runtime.h"

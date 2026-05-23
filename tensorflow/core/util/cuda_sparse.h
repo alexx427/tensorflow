@@ -26,8 +26,8 @@ limitations under the License.
 
 #if GOOGLE_CUDA
 
-#include "third_party/gpus/cuda/include/cuda.h"
-#include "third_party/gpus/cuda/include/cusparse.h"
+#include "cuda.h"
+#include "cusparse.h"
 
 using gpusparseStatus_t = cusparseStatus_t;
 using gpusparseOperation_t = cusparseOperation_t;

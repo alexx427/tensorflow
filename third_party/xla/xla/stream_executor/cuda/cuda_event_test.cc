@@ -18,7 +18,7 @@ limitations under the License.
 #include <utility>
 
 #include <gtest/gtest.h>
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #include "xla/stream_executor/cuda/cuda_executor.h"
 #include "xla/stream_executor/cuda/cuda_platform_id.h"
 #include "xla/stream_executor/event.h"

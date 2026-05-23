@@ -15,7 +15,7 @@ limitations under the License.
 #include <string_view>
 
 #include "absl/container/flat_hash_set.h"
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #include "third_party/nccl/nccl.h"
 #include "xla/tsl/platform/logging.h"
 #include "tsl/platform/dso_loader.h"

@@ -33,7 +33,7 @@ limitations under the License.
 #include "xla/util.h"
 
 #if GOOGLE_CUDA
-#include "third_party/gpus/cuda/nvml/include/nvml.h"
+#include "nvml.h"
 #endif  // GOOGLE_CUDA
 namespace xla {
 namespace gpu {

@@ -27,9 +27,9 @@ limitations under the License.
 #include <vector>
 
 #if GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cublas_v2.h"
-#include "third_party/gpus/cuda/include/cuda.h"
-#include "third_party/gpus/cuda/include/cusolverDn.h"
+#include "cublas_v2.h"
+#include "cuda.h"
+#include "cusolverDn.h"
 #else
 #include "rocm/include/hip/hip_complex.h"
 #include "rocm/include/rocblas.h"

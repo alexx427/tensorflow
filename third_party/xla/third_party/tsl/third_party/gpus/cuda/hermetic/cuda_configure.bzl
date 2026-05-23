@@ -293,14 +293,14 @@ def _setup_toolchains(repository_ctx, cc, cuda_version):
     cuda_defines["%{builtin_sysroot}"] = tf_sysroot
     is_clang_compiler = "clang" in cc
     if not enable_cuda(repository_ctx):
-        cuda_defines["%{cuda_toolkit_path}"] = ""
+        cuda_defines["%{cuda_toolkit_path}"] = "/usr/local/cuda-12.8"
         cuda_defines["%{cuda_nvcc_files}"] = "[]"
         nvcc_relative_path = ""
     else:
         if is_clang_compiler:
             cuda_defines["%{cuda_toolkit_path}"] = repository_ctx.attr.nvcc_binary.workspace_root
         else:
-            cuda_defines["%{cuda_toolkit_path}"] = ""
+            cuda_defines["%{cuda_toolkit_path}"] = "/usr/local/cuda-12.8"
         cuda_defines["%{cuda_nvcc_files}"] = "if_cuda([\"@{nvcc_archive}//:bin\", \"@{nvcc_archive}//:nvvm\"])".format(
             nvcc_archive = repository_ctx.attr.nvcc_binary.repo_name,
         )

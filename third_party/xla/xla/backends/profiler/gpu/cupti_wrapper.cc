@@ -15,7 +15,7 @@ limitations under the License.
 
 #include "xla/backends/profiler/gpu/cupti_wrapper.h"
 
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 
 namespace xla {
 namespace profiler {

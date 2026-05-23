@@ -29,7 +29,7 @@ limitations under the License.
 
 #else  // CUDA
 
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 
 #endif
 

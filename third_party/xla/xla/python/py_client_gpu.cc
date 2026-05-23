@@ -29,9 +29,9 @@ limitations under the License.
 #if TENSORFLOW_USE_ROCM
 #include "rocm/include/hip/hip_runtime.h"
 #else
-#include "third_party/gpus/cuda/include/cuda.h"
-#include "third_party/gpus/cuda/include/cuda_runtime_api.h"
-#include "third_party/gpus/cuda/include/driver_types.h"
+#include "cuda.h"
+#include "cuda_runtime_api.h"
+#include "driver_types.h"
 #endif
 #include "nanobind/nanobind.h"
 #include "xla/pjrt/exceptions.h"

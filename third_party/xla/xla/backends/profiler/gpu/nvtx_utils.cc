@@ -15,7 +15,7 @@ limitations under the License.
 
 #include "xla/backends/profiler/gpu/nvtx_utils.h"
 
-#include "third_party/gpus/cuda/include/nvtx3/nvToolsExt.h"
+#include "nvtx3/nvToolsExt.h"
 #include "tsl/platform/platform.h"
 
 namespace xla {

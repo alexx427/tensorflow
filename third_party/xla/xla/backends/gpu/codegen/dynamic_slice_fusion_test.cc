@@ -52,9 +52,9 @@ limitations under the License.
 
 #define PLATFORM "CUDA"
 #if GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cuda.h"  // IWYU pragma: keep
-#include "third_party/gpus/cuda/include/cuda_runtime_api.h"
-#include "third_party/gpus/cuda/include/driver_types.h"
+#include "cuda.h"  // IWYU pragma: keep
+#include "cuda_runtime_api.h"
+#include "driver_types.h"
 #elif TENSORFLOW_USE_ROCM
 #include "rocm/include/hip/hip_runtime.h"
 #define PLATFORM "ROCM"

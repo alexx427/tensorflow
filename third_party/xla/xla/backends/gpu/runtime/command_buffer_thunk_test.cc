@@ -64,7 +64,7 @@ limitations under the License.
 #include "tsl/profiler/lib/profiler_lock.h"
 
 #ifdef GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #endif
 
 namespace xla::gpu {

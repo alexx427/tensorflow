@@ -31,7 +31,7 @@ limitations under the License.
 #include "tensorflow/core/platform/status.h"
 
 #if GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #endif
 
 static void ReportInternalError(tensorflow::OpKernelContext *ctx,

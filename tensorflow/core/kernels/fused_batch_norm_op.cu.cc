@@ -16,7 +16,7 @@ limitations under the License.
 #if GOOGLE_CUDA || TENSORFLOW_USE_ROCM
 #define EIGEN_USE_GPU
 #if GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cuda.h"
+#include "cuda.h"
 #endif
 #if TENSORFLOW_USE_ROCM
 #include "rocm/include/hip/hip_fp16.h"

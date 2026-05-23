@@ -23,9 +23,9 @@ limitations under the License.
 #include <vector>
 
 #if GOOGLE_CUDA
-#include "third_party/gpus/cuda/extras/CUPTI/include/cupti_activity.h"
-#include "third_party/gpus/cuda/include/cuda.h"
-#include "third_party/gpus/cuda/include/cuda_runtime.h"
+#include "cupti_activity.h"
+#include "cuda.h"
+#include "cuda_runtime.h"
 #include "xla/backends/profiler/gpu/cupti_collector.h"
 #endif  // GOOGLE_CUDA
 #include "xla/tsl/profiler/utils/tf_xplane_visitor.h"

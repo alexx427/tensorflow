@@ -44,7 +44,7 @@ limitations under the License.
 #include "tensorflow/core/util/env_var.h"
 #endif  // GOOGLE_CUDA || TENSORFLOW_USE_ROCM
 #if defined(GOOGLE_CUDA) && GOOGLE_CUDA
-#include "third_party/gpus/cuda/include/cuda.h"  // CUDA_VERSION
+#include "cuda.h"  // CUDA_VERSION
 #endif
 
 namespace tensorflow {
